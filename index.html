@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATLAS HUB | Enterprise Biomedical & Athletic Hardware Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800;900&family=JetBrains+Mono:wght=400;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #000000; 
+            color: #ffffff; 
+            overflow-x: hidden; 
+        }
+        
+        .font-mono-terminal {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        ::-webkit-scrollbar { 
+            width: 8px; 
+        }
+        ::-webkit-scrollbar-track { 
+            background: #000000; 
+        }
+        ::-webkit-scrollbar-thumb { 
+            background: #161616; 
+            border-radius: 4px;
+            border: 2px solid #000000;
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background: #059669; 
+        }
+
+        .dark-green-gradient { 
+            background: linear-gradient(135deg, #01140d 0%, #022c1d 50%, #044e34 100%); 
+        }
+        
+        .menu-border { 
+            border-bottom: 1px solid #141416; 
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .terminal-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative bg-black selection:bg-emerald-500 selection:text-black">
+
+    <div class="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-emerald-950/10 to-transparent pointer-events-none z-0"></div>
+
+    <nav class="fixed w-full z-40 bg-black/95 backdrop-blur-xl border-b border-zinc-900 top-0 left-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center relative">
+            
+            <div class="cursor-pointer z-50 flex items-center gap-3 group" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); resetShowroom();">
+                <div class="w-3 h-3 bg-emerald-500 rounded-sm group-hover:rotate-45 transition-transform duration-300"></div>
+                <h1 class="text-2xl font-black tracking-tighter uppercase text-white font-mono-terminal">
+                    ATLAS <span class="text-emerald-500 font-light tracking-normal">HUB</span>
+                </h1>
+            </div>
+            
+            <div class="absolute left-1/2 -translate-x-1/2 text-center pointer-events-none hidden select-none w-auto max-w-xl">
+                <p class="text-[10px] font-mono-terminal uppercase tracking-widest text-emerald-400 font-bold bg-emerald-950/40 px-5 py-2 border border-emerald-900/60 rounded-full shadow-xl shadow-black/50">
+                    SYSTEM STATUS: <span class="text-white animate-pulse-soft">FREE ROUTING ACROSS US & EU FOR ORDERS ABOVE $9,999.99</span>
+                </p>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden sm:flex flex-col text-right font-mono-terminal text-[10px] text-zinc-500 uppercase tracking-wider">
+                    <span>SECURE NODE: ONLINE</span>
+                    <span class="text-emerald-500">LATENCY: 12MS</span>
+                </div>
+                <button onclick="toggleSideDrawer()" class="group flex flex-col justify-between h-4 w-6 z-50 focus:outline-none" aria-label="Toggle Navigation Terminal">
+                    <span id="burger-line-1" class="w-full h-0.5 bg-white transition-all duration-300 origin-left"></span>
+                    <span id="burger-line-2" class="w-full h-0.5 bg-white transition-all duration-200 my-1"></span>
+                    <span id="burger-line-3" class="w-full h-0.5 bg-white transition-all duration-300 origin-left"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="side-drawer" class="fixed inset-y-0 left-0 w-full sm:w-[420px] bg-black border-r border-zinc-900 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto shadow-2xl shadow-emerald-950/20">
+        <div>
+            <div class="p-6 flex justify-between items-center border-b border-zinc-900 bg-zinc-950/50">
+                <div class="flex flex-col">
+                    <h2 class="text-xs font-black font-mono-terminal tracking-widest text-emerald-500 uppercase">CORE NAVIGATION MATRIX</h2>
+                    <span class="text-[9px] font-mono-terminal text-zinc-500 uppercase">OPERATOR LEVEL ACCESS</span>
+                </div>
+                <button onclick="toggleSideDrawer()" class="text-zinc-500 hover:text-white text-3xl font-light focus:outline-none transition-colors">&times;</button>
+            </div>
+
+            <div class="flex flex-col font-mono-terminal" id="sidebar-menu-links">
+                
+                <div id="menu-home" class="nav-item menu-border p-5 flex justify-between items-center hover:bg-zinc-950 cursor-pointer transition-all border-l-2 border-l-emerald-500 bg-zinc-950" onclick="navigateMenu('home')">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-emerald-500 uppercase tracking-tight">HOME MAINSHIELD</span>
+                        <span class="text-[9px] text-zinc-500 font-sans normal-case">Return to central overview hub.</span>
+                    </div>
+                    <span class="text-emerald-500 text-xs">▲</span>
+                </div>
+                
+                <div id="menu-fitness" class="nav-item menu-border p-5 flex justify-between items-center hover:bg-zinc-950 cursor-pointer transition-all border-l-2 border-l-transparent" onclick="navigateMenu('fitness')">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-white uppercase tracking-tight">ATLAS FITNESS HARDWARE</span>
+                        <span class="text-[9px] text-zinc-500 font-sans normal-case">Industrial-strength kinetic frames.</span>
+                    </div>
+                    <span class="text-zinc-600 text-xs">▼</span>
+                </div>
+
+                <div id="menu-recovery" class="nav-item menu-border p-5 flex justify-between items-center hover:bg-zinc-950 cursor-pointer transition-all border-l-2 border-l-transparent" onclick="navigateMenu('recovery')">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-white uppercase tracking-tight">ATLAS SLEEP & RECOVERY</span>
+                        <span class="text-[9px] text-zinc-500 font-sans normal-case">Biomedical optimization platforms.</span>
+                    </div>
+                    <span class="text-zinc-600 text-xs">▼</span>
+                </div>
+
+                <div id="menu-dental" class="nav-item menu-border p-5 flex justify-between items-center hover:bg-zinc-950 cursor-pointer transition-all border-l-2 border-l-transparent" onclick="navigateMenu('dental')">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-white uppercase tracking-tight">ATLAS DENTAL & BEAUTY</span>
+                        <span class="text-[9px] text-zinc-500 font-sans normal-case">Clinical wavelength tissue systems.</span>
+                    </div>
+                    <span class="text-zinc-600 text-xs">▼</span>
+                </div>
+
+                <div id="menu-biohacking" class="nav-item menu-border p-5 flex justify-between items-center hover:bg-zinc-950 cursor-pointer transition-all border-l-2 border-l-transparent" onclick="navigateMenu('biohacking')">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-white uppercase tracking-tight">ATLAS BIOHACKING & LONGEVITY</span>
+                        <span class="text-[9px] text-zinc-500 font-sans normal-case">Hyperbaric & cellular tuning assets.</span>
+                    </div>
+                    <span class="text-zinc-600 text-xs">▼</span>
+                </div>
+
+                <div id="menu-about" class="nav-item menu-border p-5 flex justify-between items-center hover:bg-zinc-950 cursor-pointer transition-all border-l-2 border-l-transparent" onclick="navigateMenu('about')">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-white uppercase tracking-tight">OUR DEPLOYMENT MISSION</span>
+                        <span class="text-[9px] text-zinc-500 font-sans normal-case">Anti-subscription hardware blueprint.</span>
+                    </div>
+                    <span class="text-zinc-600 text-xs">▶</span>
+                </div>
+
+                <div id="menu-contact" class="nav-item menu-border p-5 flex justify-between items-center hover:bg-zinc-950 cursor-pointer transition-all border-l-2 border-l-transparent" onclick="navigateMenu('contact')">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-white uppercase tracking-tight">DIRECT OWNER CONSULTATION</span>
+                        <span class="text-[9px] text-zinc-500 font-sans normal-case">Bypass public support channels.</span>
+                    </div>
+                    <span class="text-zinc-600 text-xs">▶</span>
+                </div>
+            </div>
+
+            <div class="p-6 bg-zinc-950/60 m-4 rounded-xl border border-zinc-900">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <span class="text-xs font-bold font-mono-terminal text-white uppercase">OFFLINE MEMORY LEDGER</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 mb-3 font-sans">Locally parsed session allocation data logs.</p>
+                <div id="vault-session-logs" class="text-[10px] font-mono-terminal text-zinc-600 bg-black/50 p-2.5 rounded border border-zinc-900 mb-3 max-h-24 overflow-y-auto space-y-1">
+                    <div>> System initialized...</div>
+                    <div>> Ledger node online...</div>
+                </div>
+                <a href="#" onclick="triggerVaultVerification()" class="inline-block text-xs font-mono-terminal font-bold text-emerald-400 hover:text-emerald-300 transition-colors">Verify Local Key Alignment &rarr;</a>
+            </div>
+        </div>
+
+        <div class="border-t border-zinc-900 bg-zinc-950 grid grid-cols-2 text-center text-[10px] font-mono-terminal font-bold tracking-wider text-zinc-400">
+            <a href="https://instagram.com" target="_blank" class="p-4 border-r border-b border-zinc-900 hover:bg-zinc-900 hover:text-emerald-400 uppercase transition-all">INSTAGRAM HQ</a>
+            <a href="https://facebook.com" target="_blank" class="p-4 border-b border-zinc-900 hover:bg-zinc-900 hover:text-emerald-400 uppercase transition-all">FACEBOOK LOGS</a>
+            <a href="https://youtube.com" target="_blank" class="p-4 border-r border-zinc-900 hover:bg-zinc-900 hover:text-emerald-400 uppercase transition-all">YOUTUBE MEDIA</a>
+            <a href="https://tiktok.com" target="_blank" class="p-4 border-zinc-900 hover:bg-zinc-900 hover:text-emerald-400 uppercase transition-all">TIKTOK RADIAL</a>
+        </div>
+    </div>
+
+    <div id="drawer-overlay" onclick="toggleSideDrawer()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-40 transition-opacity duration-300"></div>
+
+    <section class="pt-44 pb-12 px-6 text-center max-w-5xl mx-auto relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-950/30 border border-emerald-900/50 rounded-md mb-6 animate-pulse-soft">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="text-[10px] font-mono-terminal uppercase tracking-widest text-emerald-400 font-bold">2026 Enterprise Structural Alignment</span>
+        </div>
+        <h2 class="text-5xl md:text-7xl font-black tracking-tighter text-white uppercase mb-6 leading-none">
+            UNCOMPROMISING <br class="hidden md:block"><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">HARDWARE SOVEREIGNTY</span>
+        </h2>
+        <p class="text-lg md:text-xl text-zinc-400 font-normal max-w-3xl mx-auto leading-relaxed font-sans">
+            Premium biomedical machinery and structural performance assets engineered for elite spaces. Absolute capital asset ownership. <span class="text-white font-semibold">Zero SaaS dependencies. Zero mandatory software renewals.</span>
+        </p>
+    </section>
+
+    <section class="hidden max-w-4xl mx-auto px-6 w-full mb-16 relative z-10">
+        <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-4 font-mono-terminal text-xs text-zinc-400 relative overflow-hidden shadow-inner">
+            <div class="flex items-center justify-between border-b border-zinc-900 pb-2 mb-2 text-[10px] text-zinc-500 uppercase">
+                <span>SYSTEM DIAGNOSTIC STREAM // NODE_026_ALPHA</span>
+                <span class="text-emerald-500 animate-pulse">● LIVE DATAFEED</span>
+            </div>
+            <div id="telemetry-terminal-lines" class="space-y-1 h-20 overflow-y-auto scrollbar-none text-zinc-500">
+                <div>[SYSTEM] Core matrix modules initializing...</div>
+                <div>[SYSTEM] Folder array verification mapping scanned successfully (Atlas > images).</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 w-full mb-32 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <div class="relative group aspect-[4/5] bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:border-emerald-500/50 transition-all duration-500" onclick="filterCategory('fitness')">
+                <img src="images/fitness/fitness-hero.png" alt="Fitness Structural Background" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500 z-0">
+                <div class="absolute inset-0 bg-black/40 z-0"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-zinc-800 text-6xl font-black uppercase tracking-tighter select-none opacity-10 pointer-events-none">HW-01</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end z-10">
+                    <span class="font-mono-terminal text-[10px] text-emerald-400 tracking-widest uppercase mb-1">LAYER 01</span>
+                    <h4 class="text-xl font-black tracking-tight text-white uppercase group-hover:text-emerald-400 transition-colors">FITNESS HARDWARE</h4>
+                    <p class="text-xs text-zinc-500 font-sans mt-1">Mechanical strength installations and precision bars.</p>
+                </div>
+            </div>
+            
+            <div class="relative group aspect-[4/5] bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:border-emerald-500/50 transition-all duration-500" onclick="filterCategory('recovery')">
+                <img src="images/sleep/sleep-hero.jpg" alt="Sleep Matrix Background" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500 z-0">
+                <div class="absolute inset-0 bg-black/40 z-0"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-zinc-800 text-6xl font-black uppercase tracking-tighter select-none opacity-10 pointer-events-none">HW-02</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end z-10">
+                    <span class="font-mono-terminal text-[10px] text-emerald-400 tracking-widest uppercase mb-1">LAYER 02</span>
+                    <h4 class="text-xl font-black tracking-tight text-white uppercase group-hover:text-emerald-400 transition-colors">SLEEP & RECOVERY</h4>
+                    <p class="text-xs text-zinc-500 font-sans mt-1">Systemic restoration tech and compression gear.</p>
+                </div>
+            </div>
+
+            <div class="relative group aspect-[4/5] bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:border-emerald-500/50 transition-all duration-500" onclick="filterCategory('dental')">
+                <img src="images/dental/dental-hero.jpg" alt="Clinical Light Wavelength Background" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500 z-0">
+                <div class="absolute inset-0 bg-black/40 z-0"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-zinc-800 text-6xl font-black uppercase tracking-tighter select-none opacity-10 pointer-events-none">HW-03</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end z-10">
+                    <span class="font-mono-terminal text-[10px] text-emerald-400 tracking-widest uppercase mb-1">LAYER 03</span>
+                    <h4 class="text-xl font-black tracking-tight text-white uppercase group-hover:text-emerald-400 transition-colors">DENTAL & BEAUTY</h4>
+                    <p class="text-xs text-zinc-500 font-sans mt-1">Clinical frequency skin & tissue architectural systems.</p>
+                </div>
+            </div>
+
+            <div class="relative group aspect-[4/5] bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:border-emerald-500/50 transition-all duration-500" onclick="filterCategory('biohacking')">
+                <img src="images/biohacking/bio-hero.jpg" alt="Hyperbaric Cellular Tuning Background" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500 z-0">
+                <div class="absolute inset-0 bg-black/40 z-0"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-zinc-800 text-6xl font-black uppercase tracking-tighter select-none opacity-10 pointer-events-none">HW-04</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end z-10">
+                    <span class="font-mono-terminal text-[10px] text-emerald-400 tracking-widest uppercase mb-1">LAYER 04</span>
+                    <h4 class="text-xl font-black tracking-tight text-white uppercase group-hover:text-emerald-400 transition-colors">BIOHACKING ASSETS</h4>
+                    <p class="text-xs text-zinc-500 font-sans mt-1">Hyperbaric oxygen chambers and PEMF wave matrices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="showroom" class="max-w-7xl mx-auto px-6 w-full mb-32 scroll-mt-28 relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 border-b border-zinc-900 pb-8">
+            <div>
+                <span class="text-emerald-500 font-mono-terminal font-bold uppercase tracking-widest text-xs">// SYSTEM PROCUREMENTS AVAILABLE</span>
+                <h3 id="showroom-title" class="text-4xl font-black tracking-tighter uppercase text-white mt-2">The Atlas Showroom Inventory</h3>
+            </div>
+            <div id="filter-indicator" class="hidden bg-zinc-950 text-zinc-400 font-mono-terminal text-xs uppercase tracking-widest px-4 py-3 border border-zinc-800 rounded-xl flex items-center gap-3">
+                <span>View Isolation: <span id="current-isolated-category" class="text-emerald-400 font-bold">NONE</span></span>
+                <button onclick="resetShowroom()" class="text-zinc-500 font-black hover:text-white transition-colors bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">[CLEAR X]</button>
+            </div>
+        </div>
+
+        <div id="showroom-grid" class="space-y-16"></div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-6 w-full mb-32 relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-emerald-500 font-mono-terminal font-bold uppercase tracking-widest text-xs">// ACCOUNTABILITY FILES</span>
+            <h3 class="text-3xl font-black uppercase text-white tracking-tight mt-1">Verified Structural Testimonials</h3>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-900 rounded-3xl p-8 md:p-14 relative flex flex-col justify-center items-center overflow-hidden shadow-xl shadow-black">
+            <div class="absolute top-0 left-0 w-32 h-32 bg-emerald-500/5 rounded-full filter blur-3xl pointer-events-none"></div>
+            <div class="text-emerald-500 tracking-widest font-mono-terminal text-sm mb-4">LOG DATA: OUTSTANDING REVIEWS</div>
+            <div class="flex items-center gap-3 mb-8">
+                <span class="font-bold text-white tracking-tight font-mono-terminal text-sm">Verified Operator Asset Link</span>
+                <span class="bg-emerald-950/50 text-emerald-400 text-[10px] font-mono-terminal font-bold uppercase tracking-wider px-3 py-1 border border-emerald-900/60 rounded-full">Vault Validated</span>
+            </div>
+            <p id="review-text" class="text-xl md:text-2xl text-center text-zinc-200 italic font-medium leading-relaxed max-w-3xl font-sans">
+                "The Atlas Aether Oxygen Chamber completely altered our team's recovery layout metrics. Zero software updates or platform keys required. Simple clinical performance execution."
+            </p>
+            <p id="review-author" class="text-xs font-mono-terminal tracking-widest text-zinc-500 mt-8 uppercase text-center">
+                Asset ID: Owner #0983 — Atlas Hyperbaric Unit // Private Recovery Lab, Austin
+            </p>
+            <div class="flex gap-4 mt-8">
+                <button onclick="rotateReview(-1)" class="w-12 h-12 border border-zinc-800 bg-zinc-950 rounded-full flex items-center justify-center hover:border-emerald-500 text-white transition-all shadow-md focus:outline-none">&larr;</button>
+                <button onclick="rotateReview(1)" class="w-12 h-12 border border-zinc-800 bg-zinc-950 rounded-full flex items-center justify-center hover:border-emerald-500 text-white transition-all shadow-md focus:outline-none">&rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-section" class="max-w-5xl mx-auto px-6 w-full mb-32 scroll-mt-28 relative z-10">
+        <div class="dark-green-gradient border border-emerald-900 p-8 md:p-16 rounded-3xl text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-black/20 rounded-full border border-emerald-500/10 pointer-events-none"></div>
+            <span class="text-emerald-400 font-mono-terminal text-xs uppercase tracking-widest font-bold block mb-4">[THE STRATEGIC BLUEPRINT]</span>
+            <h3 class="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter mb-6">RESTORING CAPITAL ASSET SOVEREIGNTY</h3>
+            <p class="text-base md:text-lg text-emerald-100/80 leading-relaxed max-w-3xl mx-auto mb-10 font-sans">
+                ATLAS HUB deployed to systematically dismantle the corporate subscription paradigm throttling elite athletic structures and personal biological restoration setups. We source, build, and distribute heavy-duty engineering machinery directly to high-net-worth private assets globally. Buy it completely, own it indefinitely.
+            </p>
+            <button onclick="document.getElementById('showroom').scrollIntoView({behavior: 'smooth'})" class="bg-white text-black text-xs font-mono-terminal font-bold uppercase tracking-widest px-8 py-4 rounded-xl hover:bg-emerald-500 hover:text-black transition-all duration-300 shadow-xl shadow-black/40">
+                EXPLORE CENTRAL MACHINERY LOGS
+            </button>
+        </div>
+    </section>
+
+    <section id="contact-section" class="max-w-3xl mx-auto px-6 w-full mb-32 scroll-mt-28 relative z-10">
+        <div class="bg-zinc-950 border border-zinc-900 rounded-3xl p-8 md:p-12 shadow-2xl relative">
+            <div class="absolute top-0 right-12 w-16 h-[1px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent"></div>
+            <div class="text-center mb-10">
+                <span class="text-emerald-500 font-mono-terminal font-bold uppercase tracking-widest text-xs">// DISPATCH INQUIRY</span>
+                <h3 class="text-3xl font-black text-white uppercase tracking-tight mt-1">SECURE CONSULTATION NODE</h3>
+                <p class="text-xs text-zinc-500 font-sans mt-2">Bypass intermediary channels. Direct telemetry line to warehouse configuration managers.</p>
+            </div>
+            
+            <!-- Updated placeholder key to live Form 1 key -->
+            <form action="https://formspree.io/f/mwvgenpg" method="POST" class="space-y-6 font-mono-terminal">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-2">OPERATOR FULL IDENTITY</label>
+                        <input type="text" name="name" placeholder="John Doe" required class="w-full bg-black border border-zinc-900 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-emerald-500 font-sans placeholder-zinc-800 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-2">SECURE TELEMETRY EMAIL</label>
+                        <input type="email" name="email" placeholder="operator@secure.com" required class="w-full bg-black border border-zinc-900 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-emerald-500 font-sans placeholder-zinc-800 transition-colors">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-2">HARDWARE FRAME SPECIFICATIONS / TARGET OBJECTIVES</label>
+                    <textarea name="message" rows="5" placeholder="Specify facility layouts, electrical capabilities, and target structural needs..." required class="w-full bg-black border border-zinc-900 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-emerald-500 font-sans placeholder-zinc-800 transition-colors"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-white text-black font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-emerald-600 hover:text-white transition-all duration-300">
+                    TRANSMIT ROUTED INQUIRY DATA
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <div id="procurement-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl transition-all duration-300">
+        <div class="w-full max-w-xl bg-zinc-950 border border-zinc-900 rounded-3xl flex flex-col shadow-2xl shadow-emerald-950/10 max-h-[92vh] overflow-hidden transform scale-100 transition-transform duration-300">
+            
+            <div class="p-6 bg-zinc-900/40 border-b border-zinc-900 flex items-center justify-between">
+                <div>
+                    <h4 class="text-base font-black font-mono-terminal uppercase text-white tracking-tight">SECURE ORDER COORD DISPATCH</h4>
+                    <p id="modal-product-label" class="text-xs text-emerald-400 font-mono-terminal mt-0.5 uppercase">Asset Deployment Allocation</p>
+                </div>
+                <button onclick="closeProcurementModal()" class="text-zinc-500 hover:text-white text-3xl transition-colors font-light focus:outline-none">&times;</button>
+            </div>
+
+            <form id="procurement-form" name="atlas-orders" method="POST" data-netlify="true" onsubmit="submitProcurementOrder(event)" class="p-6 overflow-y-auto space-y-6 font-mono-terminal w-full">
+                <input type="hidden" name="Selected_Asset" id="hidden-asset-name">
+                <input type="hidden" name="Asset_Price_Raw" id="hidden-asset-price">
+
+                <div class="border-b border-zinc-900 pb-2">
+                    <span class="text-xs text-zinc-500 font-bold uppercase tracking-widest">[STEP 01] DESTINATION METRICS</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-1.5">Recipient Full Name</label>
+                        <input type="text" name="Client_Full_Name" required class="w-full bg-black border border-zinc-900 rounded-xl p-3 text-sm text-white font-sans focus:outline-none focus:border-emerald-500 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-1.5">Secure Email Coordinates</label>
+                        <input type="email" name="Client_Email" id="procurement-email" placeholder="Enter your email vector..." required class="w-full bg-black border border-zinc-900 rounded-xl p-3 text-sm text-white font-sans focus:outline-none focus:border-emerald-500 transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-1.5">Delivery Physical Address</label>
+                    <input type="text" name="Shipping_Street_Address" placeholder="Street layout, Suite, Building Terminal" required class="w-full bg-black border border-zinc-900 rounded-xl p-3 text-sm text-white font-sans placeholder-zinc-800 focus:outline-none focus:border-emerald-500 transition-colors">
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-1.5">City Node</label>
+                        <input type="text" name="Shipping_City" required class="w-full bg-black border border-zinc-900 rounded-xl p-3 text-sm text-white font-sans focus:outline-none focus:border-emerald-500 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-1.5">State / Region</label>
+                        <input type="text" name="Shipping_State" required class="w-full bg-black border border-zinc-900 rounded-xl p-3 text-sm text-white font-sans focus:outline-none focus:border-emerald-500 transition-colors">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-1.5">Postal Zip Code</label>
+                        <input type="text" name="Shipping_Zip" required class="w-full bg-black border border-zinc-900 rounded-xl p-3 text-sm text-white font-sans focus:outline-none focus:border-emerald-500 transition-colors">
+                    </div>
+                </div>
+
+                <div class="border-b border-zinc-900 pt-2 pb-2">
+                    <span class="text-xs text-zinc-500 font-bold uppercase tracking-widest">[STEP 02] SELECT INVOICING CLEARING METHOD</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="payment-methods-wrapper">
+                    <label class="bg-black border border-zinc-900 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-zinc-700 transition-all group select-none">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="Payment_Method" value="CashApp" required class="accent-emerald-500 w-4 h-4" onchange="calculateLiveInvoicePrices()">
+                            <span class="text-sm font-bold text-zinc-400 group-hover:text-white transition-colors">CashApp</span>
+                        </div>
+                    </label>
+
+                    <label class="bg-black border border-zinc-900 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-zinc-700 transition-all group select-none">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="Payment_Method" value="Zelle" class="accent-emerald-500 w-4 h-4" onchange="calculateLiveInvoicePrices()">
+                            <span class="text-sm font-bold text-zinc-400 group-hover:text-white transition-colors">Zelle</span>
+                        </div>
+                    </label>
+
+                    <label class="bg-black border border-zinc-900 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-zinc-700 transition-all group select-none">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="Payment_Method" value="PayPal" class="accent-emerald-500 w-4 h-4" onchange="calculateLiveInvoicePrices()">
+                            <span class="text-sm font-bold text-zinc-400 group-hover:text-white transition-colors">PayPal</span>
+                        </div>
+                    </label>
+
+                    <label class="bg-black border border-zinc-900 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-zinc-700 transition-all group select-none">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="Payment_Method" value="Apple Pay" class="accent-emerald-500 w-4 h-4" onchange="calculateLiveInvoicePrices()">
+                            <span class="text-sm font-bold text-zinc-400 group-hover:text-white transition-colors">Apple Pay</span>
+                        </div>
+                    </label>
+
+                    <label class="bg-black border border-zinc-900 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-zinc-700 transition-all group select-none">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="Payment_Method" value="Google Pay" class="accent-emerald-500 w-4 h-4" onchange="calculateLiveInvoicePrices()">
+                            <span class="text-sm font-bold text-zinc-400 group-hover:text-white transition-colors">Google Pay</span>
+                        </div>
+                    </label>
+
+                    <label class="bg-emerald-950/10 border border-emerald-900/60 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-emerald-500 transition-all group relative overflow-hidden select-none">
+                        <div class="flex items-center gap-3 z-10">
+                            <input type="radio" name="Payment_Method" value="Crypto Asset Token" class="accent-emerald-500 w-4 h-4" onchange="calculateLiveInvoicePrices()">
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-emerald-400 group-hover:text-white transition-colors">Crypto Asset</span>
+                                <span class="text-[9px] text-amber-500 font-bold tracking-wider uppercase">SAVE 20% INSTANTLY</span>
+                            </div>
+                        </div>
+                        <div class="absolute right-3 opacity-10 text-2xl font-black text-emerald-400 select-none">₿</div>
+                    </label>
+                </div>
+
+                <div id="crypto-calculation-panel" class="hidden bg-emerald-950/20 border border-emerald-900/50 rounded-2xl p-4 space-y-2">
+                    <div class="text-xs font-bold text-emerald-400 tracking-wider flex justify-between uppercase">
+                        <span>Base Hardware Asset Price:</span>
+                        <span id="calc-base-price" class="text-white font-mono-terminal">$0.00</span>
+                    </div>
+                    <div class="text-xs font-bold text-amber-500 tracking-wider flex justify-between uppercase">
+                        <span>Crypto Sovereign Incentive (20%):</span>
+                        <span id="calc-discount-val">-$0.00</span>
+                    </div>
+                    <div class="border-t border-emerald-900/60 my-2 pt-2 text-sm font-black text-emerald-400 tracking-wider flex justify-between uppercase">
+                        <span>Target Invoice Due:</span>
+                        <span id="calc-final-price" class="text-white font-mono-terminal">$0.00</span>
+                    </div>
+                    <p class="text-[9px] text-zinc-500 font-sans tracking-normal lowercase leading-relaxed">
+                        * Upon transmission of coordinates, a custom invoice hash layout matching this calibrated value will be issued manually to your email vector.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" id="procurement-submit-btn" class="w-full bg-white text-black font-extrabold uppercase tracking-widest py-4 rounded-xl hover:bg-emerald-500 hover:text-black transition-all duration-300">
+                        TRANSMITTING CONFIGURATION CORDS...
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        
+        <div id="support-chat-box" class="hidden w-85 sm:w-96 h-[460px] bg-zinc-950 border border-zinc-900 rounded-3xl shadow-2xl mb-4 flex flex-col overflow-hidden transition-all duration-300 terminal-glow">
+            <div class="p-4 bg-zinc-900/80 border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold font-mono-terminal tracking-wider text-white uppercase">ATLAS CORE TERM NODE</span>
+                        <span class="text-[9px] font-mono-terminal text-zinc-500">SECURE DISPATCH ADVISORS STANDBY</span>
+                    </div>
+                </div>
+                <button onclick="toggleChatSystem()" class="text-zinc-500 hover:text-white text-xl focus:outline-none">&times;</button>
+            </div>
+            
+            <div class="flex-1 p-4 overflow-y-auto space-y-4 text-xs font-mono-terminal" id="chat-logs-display">
+                <div class="bg-zinc-900 text-zinc-300 p-3.5 rounded-2xl max-w-[85%] border border-zinc-800 font-sans leading-relaxed">
+                    Welcome to the ATLAS secure communication grid. Hardware advisors are ready. Provide your validation keys or network coordinates below to initiate an asset review pipeline.
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-zinc-900 bg-black flex flex-col gap-2">
+                <input type="email" id="chat-email-field" placeholder="Enter secure coordinate email..." class="w-full bg-zinc-950 border border-zinc-900 rounded-xl px-4 py-3 text-xs text-white placeholder-zinc-800 focus:outline-none focus:border-emerald-500 transition-colors" required>
+                <div class="flex gap-2">
+                    <input type="text" id="chat-input-field" placeholder="Transmit standard text string..." class="flex-1 bg-zinc-950 border border-zinc-900 rounded-xl px-4 py-3 text-xs text-white placeholder-zinc-800 focus:outline-none focus:border-emerald-500 transition-colors">
+                    <button onclick="sendChatMessage()" class="bg-white text-black font-bold text-[10px] px-4 rounded-xl hover:bg-emerald-500 hover:text-black transition-all uppercase tracking-wider">SEND</button>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="toggleChatSystem()" class="relative w-16 h-16 bg-black border border-zinc-800 rounded-full flex items-center justify-center shadow-2xl hover:border-emerald-500 transition-all focus:outline-none group">
+            <svg class="w-6 h-6 text-white group-hover:text-emerald-400 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            <span id="chat-notification-badge" class="absolute -top-1 -right-1 w-6 h-6 bg-red-600 text-white font-mono-terminal font-black text-xs flex items-center justify-center rounded-full border border-black animate-bounce shadow-lg">1</span>
+        </button>
+    </div>
+
+    <footer class="border-t border-zinc-900 bg-black py-12 text-center text-zinc-600 text-xs tracking-wider font-mono-terminal mt-auto">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 ATLAS HUB CORE SYSTEMS. PURE PHYSICAL ASSETS. ZERO CONTRACT DEBT.</p>
+            <div class="flex gap-6 text-[10px] text-zinc-500">
+                <span class="hover:text-emerald-400 cursor-pointer">SECURITY LAYOUT</span>
+                <span class="hover:text-emerald-400 cursor-pointer">ROUTING BLUEPRINTS</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const atlasExclusiveInventory = [
+            // CATEGORY: FITNESS HARDWARE
+            { 
+                id: "f1", 
+                category: "fitness", 
+                images: ["images/fitness/velo-1.png", "images/fitness/velo-2.png", "images/fitness/velo-3.png", "images/fitness/velo-4.png", "images/fitness/velo-5.png"],
+                name: "VELOFLOW Smart Exercise Bike", 
+                price: "$2,399.99 (One-time payment)", 
+                numericPrice: 2399.99,
+                tagline: "Own Your Fitness. No Monthly Fees.", 
+                desc: "Stop renting your workout routine. The VELOFLOW is a premium, smart stationary bike built for those who demand elite performance without the 'subscription tax' associated with modern home fitness. When you buy the VELOFLOW, you aren't just buying hardware; you are securing an all-in-one, lifetime fitness solution that belongs entirely to you.", 
+                features: ["Ultra-Quiet Magnetic Resistance: Experience a silent, smooth ride regardless of your intensity level.", "AI-Powered Training Plans: Receive personalized guidance and workout structures directly from the integrated system.", "5-Star Rated Content: Access a library of top-tier, 5-star rated classes designed by professional instructors.", "Integrated Monitoring: Stay in the zone with built-in, real-time heart rate monitoring.", "Proven Reliability: Join a massive community of athletes—backed by a 4.9/5 average rating from over 10,000+ reviews."],
+                specs: { weight: "135 lbs", dimensions: "48\" L x 22\" W x 56\" H", material: "Premium Stainless Steel & Carbon Composites", power: "110V Wall Vector Outlet" }
+            },
+            { 
+                id: "f2", 
+                category: "fitness", 
+                images: ["images/fitness/mill-1.png", "images/fitness/mill-2.png", "images/fitness/mill-3.png", "images/fitness/mill-4.png", "images/fitness/mill-5.png"],
+                name: "FitFlow Apex Treadmill", 
+                price: "$3,299.99 (One-Time Purchase)", 
+                numericPrice: 3299.99,
+                tagline: "The Last Treadmill You Will Ever Need.", 
+                desc: "The FitFlow Apex is a professional-grade treadmill designed for serious fitness enthusiasts who want elite performance without the frustration of recurring monthly membership fees. When you purchase the FitFlow Apex, you aren't paying for 'access'—you are buying a premium piece of hardware that is yours to use, day or night, for as long as you own it.", 
+                features: ["Massive Display: Immerse yourself in your training with the 32-inch Smart HD Touchscreen, perfect for tracking your metrics and viewing content.", "Unmatched Power: The FitFlow Apex is built with a powerful 4.25 CHP motor, capable of handling even the most intense, high-speed workouts.", "Advanced Terrain Simulation: Take total control of your workout intensity with a dynamic range, featuring a -3% decline to 15% incline.", "Joint-Friendly Tech: Train in comfort with our ultra-quiet camber cushioning system, specifically designed to minimize impact and reduce noise for home use.", "Proven by Thousands: Join a growing community of athletes—the FitFlow Apex is backed by over 10,000+ verified reviews."],
+                specs: { weight: "310 lbs", dimensions: "78\" L x 36\" W x 64\" H", material: "Industrial Heavy Gauge Reinforced Frame", power: "110V Dedicated Vector Circuit" }
+            },
+            { 
+                id: "f3", 
+                category: "fitness", 
+                images: ["images/fitness/rack-1.png", "images/fitness/rack-2.png", "images/fitness/rack-3.png", "images/fitness/rack-4.png", "images/fitness/rack-5.png"],
+                name: "IRON ARC Pro Power Rack", 
+                price: "$2,999.99 (One-Time Purchase)", 
+                numericPrice: 2999.99,
+                tagline: "The Foundation of Your Home Gym.", 
+                desc: "Stop paying for memberships and start building your strength. The IRON ARC Pro Power Rack is a professional-grade, industrial-strength squat rack designed to be the centerpiece of your home gym. We believe in high-quality hardware that stands the test of time, without the need for recurring fees, subscriptions, or digital gimmicks. When you invest in the IRON ARC, you own your training environment.", 
+                features: ["Industrial-Grade Build: Constructed with an ultra-stable 3x3” steel frame, this rack is built to handle the most rigorous training sessions.", "Elite Capacity: Train with confidence knowing your gear is rated for an over 1,500lb capacity.", "All-in-One Utility: Designed for versatility, this rack includes integrated safety spotters, J-cups, and convenient weight storage horns to keep your space organized and efficient.", "Trusted by Thousands: Join a global community of lifters who rely on the stability of the IRON ARC system for their daily training."],
+                specs: { weight: "420 lbs", dimensions: "90\" H x 48\" W x 54\" D", material: "11-Gauge Structural Carbon Steel", power: "N/A - Pure Mechanical" }
+            },
+            { 
+                id: "f4", 
+                category: "fitness", 
+                images: ["images/fitness/set-1.png", "images/fitness/set-2.png", "images/fitness/set-3.png", "images/fitness/set-4.png", "images/fitness/set-5.png"],
+                name: "ATHLETECH Pro Lifting Set", 
+                price: "$1,999.99 (Full Set Bundle)", 
+                numericPrice: 1999.99,
+                tagline: "Elite Performance. Zero Subscriptions. Pure Hardware.", 
+                desc: "Stop renting your fitness. The ATHLETECH Pro Lifting Set is designed for lifters who demand professional-grade hardware without the digital strings attached. When you buy from ATHLETECH, you aren't paying for access to a service—you are investing in industrial-strength equipment that is yours to own, maintain, and master in your own space.", 
+                features: ["IWF Standard Barbell: Our 20kg bar features a 2.2m length and 50mm sleeves, adhering to international specifications for professional-grade lifts.", "Precision Grip: The bar is finished with precision knurling in an aggressive diamond pattern, ensuring maximum stability and control during your heaviest sessions.", "Built to Last: The entire barbell is protected by a premium ceramic coating, providing superior anti-corrosion properties and long-term durability.", "Silent, High-Performance Plates: Our urethane bumper plates are engineered for a 'dead bounce' and minimal noise, making them perfect for any home or garage gym environment.", "Complete Range: The set includes a versatile range of weights from 5kg to 25kg, allowing you to scale your training as you progress."],
+                specs: { weight: "320 lbs Total Bundle", dimensions: "86\" Barbell Length", material: "Hard Chrome Bar / Premium Urethane Plates", power: "N/A - Pure Mechanical" }
+            },
+            { 
+                id: "f5", 
+                category: "fitness", 
+                images: ["images/fitness/bel-1.png", "images/fitness/bel-2.png", "images/fitness/bel-3.png", "images/fitness/bel-4.png", "images/fitness/bel-5.png"],
+                name: "MAXLOAD Adjustable Dumbbells", 
+                price: "$999.99 (Per Pair - One-Time Purchase)", 
+                numericPrice: 999.99,
+                tagline: "Own Your Strength. No Memberships, No Clutter.", 
+                desc: "Why dedicate an entire room to a wall of heavy iron when you can own the most efficient training tool on the market? The MAXLOAD Adjustable Dumbbells are engineered to be the only set of weights you will ever need. By combining 15 different weight increments into one streamlined system, these dumbbells allow you to transition from heavy compound movements to isolation exercises in seconds.", 
+                features: ["Replaces 15 Sets: Stop hoarding space. Our innovative, space-saving design replaces 15 traditional dumbbell pairs, giving you a full gym experience in a fraction of the footprint.", "Rapid Weight Selection: Switch your resistance instantly with our seamless dial system—perfect for drop sets and high-intensity interval training.", "Precision Engineering: Every pair features 'quiet clicks' during adjustment, ensuring a smooth, premium experience every time you train.", "Ultra-Comfort Grip: Designed for long-lasting comfort, the ergonomic handle allows you to push your limits without hand fatigue.", "Built to Perform: Whether you are performing overhead presses or bicep curls, the MAXLOAD system provides the stability and balance of professional-grade fixed dumbbells."],
+                specs: { weight: "110 lbs Per Pair", dimensions: "16\" L x 9\" W x 9\" H", material: "Precision Thermoplastic Overlaid Cast Iron", power: "N/A - Pure Mechanical" }
+            },
+            { 
+                id: "f6", 
+                category: "fitness", 
+                images: ["images/fitness/gym-1.png", "images/fitness/gym-2.png", "images/fitness/gym-3.png", "images/fitness/gym-4.png", "images/fitness/gym-5.png"],
+                name: "TITAN FORCE Multi-Station Gym", 
+                price: "$4,999.99 (One-Time Purchase)", 
+                numericPrice: 4999.99,
+                tagline: "Own the Ultimate Workout Experience. No Memberships. No Apps. Just Pure Power.", 
+                desc: "Stop renting your fitness. The TITAN FORCE Multi-Station Gym is the definitive answer for those who want a professional-grade, complete gym solution in their own home. We don’t believe in monthly subscription fees, digital 'locked' content, or restrictive apps. When you purchase the TITAN FORCE, you are investing in a massive, industrial-grade training center that belongs entirely to you.", 
+                features: ["16 Functional Stations: Maximize your workout versatility with 16 distinct functional stations designed to target every muscle group.", "Massive 370KG Weight Capacity: Push your limits with a heavy-duty weight stack system totaling 370kg, providing enough resistance for even the most advanced lifters.", "Precision Engineering: Experience smooth, consistent movement with our precision-bearing pulley system and high-tenacity cables, built to withstand daily, heavy-duty use.", "Total Customization: With fully adjustable pulley heights, the TITAN FORCE adapts to your body and your specific training needs, ensuring perfect form on every rep."],
+                specs: { weight: "815 lbs", dimensions: "84\" L x 72\" W x 88\" H", material: "Industrial Double Powder-Coated Steel Frame", power: "N/A - Pure Mechanical Pulley Setup" }
+            },
+            { 
+                id: "f7", 
+                category: "fitness", 
+                images: ["images/fitness/key-1.png", "images/fitness/key-2.png", "images/fitness/key-3.png", "images/fitness/key-4.png", "images/fitness/key-5.png"],
+                name: "IRON GRIP Pro Kettlebell System", 
+                price: "$1,999.99 (One-Time Purchase)", 
+                numericPrice: 1999.99,
+                tagline: "Own Your Strength. No Subscriptions. No Monthly Fees.", 
+                desc: "Stop paying for access to fitness—own the equipment that builds real results. The IRON GRIP Pro Kettlebell System is the ultimate, all-in-one storage and weight solution designed for those who want a professional-grade training environment at home. We believe in hardware ownership. With this system, there are no membership apps, no recurring 'digital tax,' and no hidden fees.", 
+                features: ["Professional Gym Quality: Join the thousands who trust our equipment, backed by a 5-star rating for durability and performance.", "Full-Body Conditioning: From swings to snatches, this system is designed to support total-body conditioning for every fitness level.", "Ergonomic Design: Every kettlebell is crafted with an ergonomic design to ensure comfort, balance, and safety, even during your most intense training sessions.", "All-in-One Organization: Keeps your entire weight spectrum organized and accessible, turning any room into a dedicated training zone."],
+                specs: { weight: "245 lbs Total Set", dimensions: "42\" W x 20\" D x 32\" H", material: "Solid Cast Iron Elements / Steel Rack Layer", power: "N/A - Pure Mechanical" }
+            },
+            { 
+                id: "f8", 
+                category: "fitness", 
+                images: ["images/fitness/bench-1.png", "images/fitness/bench-2.png", "images/fitness/bench-3.png", "images/fitness/bench-4.png", "images/fitness/bench-5.png"],
+                name: "TITAN Pro Adjustable Weight Bench", 
+                price: "$999.99 (One-Time Purchase)", 
+                numericPrice: 999.99,
+                tagline: "Own Your Foundation. Zero Subscriptions, Pure Steel.", 
+                desc: "Stop renting your training equipment. The TITAN Pro Adjustable Weight Bench is built for athletes who demand a rock-solid foundation for every lift. There are no monthly fees, no app-locked features, and no gimmicks. When you buy this bench, you own the hardware, the stability, and the performance—forever.", 
+                features: ["Total Stability: Features an 800 lb weight capacity to support your heaviest lifts with absolute confidence.", "9 Adjustable Angles: Fine-tune your training with 9 adjustable angles ranging from 0° to 90°, perfect for incline presses, flat work, and everything in between.", "Built to Last: Constructed with a high-density, sweat-resistant rigid metal frame that stands up to daily abuse.", "Comfort & Durability: Equipped with high-density, sweat-resistant charcoal padding for maximum support and longevity during intense sessions.", "Athlete Trusted: Join the community—with over 50,000+ units sold this year, this bench is a top seller trusted by athletes worldwide."],
+                specs: { weight: "82 lbs", dimensions: "52\" L x 18\" W x 17.5\" H", material: "Sweat-Resistant Rigid Metal Construction", power: "N/A - Pure Mechanical Adjuster" }
+            },
+            { 
+                id: "f9", 
+                category: "fitness", 
+                images: ["images/fitness/mat-1.png", "images/fitness/mat-2.png", "images/fitness/mat-3.png", "images/fitness/mat-4.png", "images/fitness/mat-5.png"],
+                name: "TITAN CORE Interlocking Gym Flooring", 
+                price: "$1,999.99 (Per Pro-Starter Bundle)", 
+                numericPrice: 1999.99,
+                tagline: "Protect Your Foundation. Own Your Space.", 
+                desc: "Your floor is the foundation of every lift. Don't compromise your equipment or your subfloor with subpar surfaces. The TITAN CORE Interlocking Gym Flooring is engineered for those who demand professional-grade protection without the need for professional installation or recurring service contracts. When you invest in TITAN CORE, you are acquiring industrial-grade gym flooring designed to handle the heaviest drops and the most aggressive workouts.", 
+                features: ["Max Impact Absorption: Our high-density rubber composite is engineered to provide maximum impact absorption, protecting your concrete and your equipment from heavy drops.", "Non-Slip Surface: Stability is safety. The textured design ensures a non-slip surface, providing the grip you need for explosive movements and heavy lifts.", "Easy Interlocking Install: Forget about contractors or adhesives. Our precision-cut tiles allow for an easy, seamless interlocking installation that you can complete in minutes.", "Gym-Grade Quality: Rated for superior durability and reliability, this flooring meets the highest standards for gym-grade environments."],
+                specs: { weight: "120 lbs Bundle Total", dimensions: "Includes 24 Tiles (2'x2' each)", material: "High-Density Vulcanized Shock Rubber Composite", power: "N/A - Structural Surface" }
+            },
+
+            // CATEGORY: SLEEP & RECOVERY
+            { 
+                id: "r1", 
+                category: "recovery", 
+                images: ["images/sleep/nor-1.png", "images/sleep/nor-2.png", "images/sleep/nor-3.png", "images/sleep/nor-4.png", "images/sleep/nor-5.png"],
+                name: "NORMATEC Pro Recovery System", 
+                price: "$999.99 (One-Time Purchase)", 
+                numericPrice: 999.99,
+                tagline: "Recover Like a Pro. Own Your Performance.", 
+                desc: "Stop paying for expensive clinic visits and recurring recovery memberships. The NORMATEC Pro Recovery System provides professional-grade athlete recovery technology directly in your home. We believe in ownership—when you purchase this system, it is yours to use whenever your body demands it, with no monthly fees, no app subscriptions, and no digital barriers.", 
+                features: ["Faster Muscle Recovery: Optimize your downtime and get back to training sooner with advanced compression technology.", "Reduced Soreness & Stiffness: Targeted compression helps flush out fatigue, allowing you to move freely and minimize post-workout aches.", "Improved Circulation: Enhance your body's natural blood flow, accelerating the delivery of nutrients to tired muscle groups.", "Athlete-Trusted Performance: Join the ranks of elite athletes who rely on this system to maintain their peak physical output."],
+                specs: { weight: "3.6 lbs (Control Unit)", dimensions: "4\" x 4.5\" x 8\"", material: "Medical Grade Nylon Outer Shells", power: "15V DC External Charging Node / Internal Battery" }
+            },
+            { 
+                id: "r2", 
+                category: "recovery", 
+                images: ["images/sleep/gun-1.png", "images/sleep/gun-2.png", "images/sleep/gun-3.png", "images/sleep/gun-4.png", "images/sleep/gun-5.png"],
+                name: "RECOVERY PRO Percussive Massager", 
+                price: "$699.99 (One-Time Purchase)", 
+                numericPrice: 699.99,
+                tagline: "Master Your Recovery. Own the Hardware. No Subscriptions.", 
+                desc: "Stop renting your recovery tools. The RECOVERY PRO Percussive Massager is engineered for athletes and professionals who require high-performance, deep-tissue therapy without the digital strings attached. We believe in total hardware ownership: buy it once, own it forever, and eliminate the need for monthly service fees or app-gated content.", 
+                features: ["Versatile Attachments: Each unit includes a set of interchangeable heads—including the Standard Ball, Cone, and Thumb attachments—allowing you to customize your therapy for specific muscle groups and tissue depth.", "Quiet Motor Technology: Our industrial-grade motor operates with sophisticated quiet motor technology, ensuring powerful performance without the disruptive noise found in lower-tier devices.", "Continuous Power: Designed for reliability, the system features continuous power capabilities, ensuring your device is ready to perform exactly when you need it."],
+                specs: { weight: "2.2 lbs", dimensions: "10\" x 7.5\" x 2.8\"", material: "Reinforced Tactical Grade Composite", power: "24V Custom Lithium-Ion Rail Cell" }
+            },
+            { 
+                id: "sys-1", 
+                id: "r3", 
+                category: "recovery", 
+                images: ["images/sleep/sys-1.png", "images/sleep/sys-2.png", "images/sleep/sys-3.png", "images/sleep/sys-4.png", "images/sleep/sys-5.png"],
+                name: "TEMPO-REST DUAL-ZONE CLIMATE SYSTEM", 
+                price: "$1,999.99 (One-Time Purchase)", 
+                numericPrice: 1999.99,
+                tagline: "Master Your Sleep Environment. Total Climate Control.", 
+                desc: "You don't need a subscription to get a good night's rest. The TEMPO-REST DUAL-ZONE CLIMATE SYSTEM is built for high-performance individuals who demand optimal recovery and sleep environments without software barriers or recurring monthly fees. You own the hardware, you own your sleep.", 
+                features: ["Dual-Zone Precision: Experience customized thermal regulation with our dual-zone heating and cooling technology, allowing you to set the perfect temperature for every quadrant of your bed.", "Optimized Recovery: Designed specifically to improve sleep quality, the system aids in physical recovery and energy restoration, ensuring you wake up ready for the next day's demands.", "Plug-and-Play Installation: The unit includes an integrated thermal hose system that connects directly to your mattress, creating an immediate, responsive climate zone for your sleep environment."],
+                specs: { weight: "12.4 lbs", dimensions: "12\" x 12\" x 15\" (Engine Panel)", material: "Thermally Conductive Soft Weave Mattress Layer", power: "110V AC Standard Grid Conduction" }
+            },
+            { 
+                id: "r4", 
+                category: "recovery", 
+                images: ["images/sleep/bla-1.png", "images/sleep/bla-2.png", "images/sleep/bla-3.png", "images/sleep/bla-4.png", "images/sleep/bla-5.png"],
+                name: "THERMA-PRO Elite Sauna Blanket", 
+                price: "$799.99 (One-Time Purchase)", 
+                numericPrice: 799.99,
+                tagline: "Unlock Professional Recovery at Home. Own Your Performance.", 
+                desc: "Stop relying on spa appointments or expensive gym memberships for recovery. The THERMA-PRO Elite Sauna Blanket is the 'Best Selling Sauna Blanket of 2026,' engineered for those who demand elite recovery technology in their own home. We believe in absolute ownership: when you purchase this system, it is yours to use whenever your body needs it, with no monthly app fees, no software subscriptions, and no hidden barriers.", 
+                features: ["Deep Tissue Detoxification: Experience the benefits of deep tissue detoxification directly from the comfort of your bed.", "Performance Benefits: This system is engineered specifically for weight loss assistance and to provide a powerful muscle recovery boost after high-intensity training sessions.", "Elite Construction: Designed for the serious athlete, the blanket features a 'location-free seam' for superior comfort and durability, making it trusted by athletes worldwide.", "Ready for Use: The system is designed for a simple, immediate setup on your bed, utilizing an intuitive digital control unit to manage your session intensity."],
+                specs: { weight: "18 lbs", dimensions: "71\" L x 71\" W (Flat Layout)", material: "Premium PU Leather Exterior & Waterproof Toxic-Free PVC Liner", power: "110V Far-Infrared Internal Driver System" }
+            },
+            { 
+                id: "r5", 
+                category: "recovery", 
+                images: ["images/sleep/tub-1.png", "images/sleep/tub-2.png", "images/sleep/tub-3.png", "images/sleep/tub-4.png", "images/sleep/tub-5.png"],
+                name: "APEX COLD PLUNGE SYSTEM", 
+                price: "$2,999.99 (One-Time Purchase)", 
+                numericPrice: 2999.99,
+                tagline: "Own Your Recovery. Total Control, Zero Subscriptions.", 
+                desc: "Stop paying for memberships or scheduling recovery appointments. The APEX COLD PLUNGE SYSTEM is a professional-grade cold immersion unit designed for those who demand elite performance and recovery hardware in their own space. You buy it once, you own the infrastructure, and you control your recovery protocols forever.", 
+                features: ["Professional-Grade Cooling: Achieve instant 3°C water consistently, allowing for precise temperature control without the hassle of traditional ice baths.", "Advanced Water Sanitation: Each unit is equipped with an active ozone generator and a sediment micron filter, ensuring your water remains clean, clear, and hygienic without constant manual labor.", "Ready for Immediate Use: The system is sleek, reliable, and designed to integrate seamlessly into your home or gym setup."],
+                specs: { weight: "95 lbs (Empty Frame)", dimensions: "59\" L x 31\" W x 28\" H", material: "Military-Grade Drop Stitch Acrylic Tub Construction", power: "110V High-Efficiency Chiller Block Vector" }
+            },
+            { 
+                id: "r6", 
+                category: "recovery", 
+                images: ["images/sleep/wei-1.png", "images/sleep/wei-2.png", "images/sleep/wei-3.png", "images/sleep/wei-4.png", "images/sleep/wei-5.png"],
+                name: "ZENITH GRAVITY Weighted Blanket", 
+                price: "$799.99 (One-Time Purchase)", 
+                numericPrice: 799.99,
+                tagline: "Calm Your Mind. Sleep Deeper. Own Your Rest.", 
+                desc: "Stop relying on temporary fixes. The ZENITH GRAVITY Weighted Blanket is engineered for those who treat their sleep and recovery with the same intensity as their work. We believe in direct hardware ownership: you buy the blanket once, and it is yours to keep, use, and rely on for years to come. No subscriptions, no app requirements, and no hidden fees.", 
+                features: ["Aesthetic & Versatile: Available in multiple high-quality finishes, the ZENITH GRAVITY integrates perfectly into any living space or bedroom.", "Built for Comfort: Designed for maximum relaxation, this blanket creates a sanctuary for reading, downtime, or deep sleep.", "Physiological Benefits: Our proprietary weight distribution design is engineered to reduce anxiety, promote deeper sleep cycles, and provide consistent, comforting pressure."],
+                specs: { weight: "20 lbs Core Load", dimensions: "60\" W x 80\" L Layout Grid", material: "Premium Breathable Organic Cotton Core / Micro-Glass Beads", power: "N/A - Passive Structural Rest" }
+            },
+            { 
+                id: "r7", 
+                category: "recovery", 
+                images: ["images/sleep/rlt-1.png", "images/sleep/rlt-2.png", "images/sleep/rlt-3.png", "images/sleep/rlt-4.png", "images/sleep/rlt-5.png"],
+                name: "RLT PRO Light Therapy System", 
+                price: "$1499.99 (One-Time Purchase)", 
+                numericPrice: 1499.99,
+                tagline: "Optimize Your Biology. Own the Infrastructure.", 
+                desc: "Stop paying for memberships or clinic appointments for light therapy. The RLT PRO Light Therapy System is a professional-grade red and near-infrared light array designed for those who demand elite physical optimization on their own terms. When you invest in the RLT PRO, you own the hardware, the results, and the recovery protocol—with zero subscriptions, zero app lock-ins, and zero recurring fees.", 
+                features: ["Precision Hardware: The system features a medical-grade, high-intensity red and near-infrared array.", "Versatile Integration: Built to fit into your professional environment or home office, the RLT PRO is designed for seamless, hands-free operation while you work or relax.", "Scientifically Backed Benefits: The system provides a targeted, multi-faceted boost to your body’s natural processes, including reduced inflammation, enhanced skin glow, and accelerated recovery times."],
+                specs: { weight: "16.2 lbs", dimensions: "36\" H x 9\" W x 2.5\" D", material: "Solid Grade Aluminum Matrix Backing", power: "100W Clinical Power Grid Adaptor" }
+            },
+            { 
+                id: "r8", 
+                category: "recovery", 
+                images: ["images/sleep/chili-1.png", "images/sleep/chili-2.png", "images/sleep/chili-3.png", "images/sleep/chili-4.png", "images/sleep/chili-5.png"],
+                name: "CHILIPAD Thermal Sleep System", 
+                price: "$999.99 (One-Time Purchase)", 
+                numericPrice: 999.99,
+                tagline: "Master Your Environment. Own Your Rest.", 
+                desc: "True recovery isn't found in a subscription app; it's found in the absolute control of your physical environment. The CHILIPAD Thermal Sleep System is designed for those who demand precision in their recovery process. You purchase the hardware once, you own it, and you dictate your climate—no recurring fees, no cloud-based barriers, and no artificial restrictions.", 
+                features: ["Cooling Capabilities: Drive deeper REM sleep, accelerate physical recovery, and eliminate night sweats with our precision cooling technology.", "Heating Capabilities: Soothe tired muscles, enjoy a quick warm-up on cold nights, and promote improved circulation.", "Hardware-First Design: This system is built for the user who values direct, tactile control over their recovery protocols via an intuitive bedside control unit."],
+                specs: { weight: "9.8 lbs (Engine Setup)", dimensions: "9.5\" x 9.5\" x 7.5\"", material: "Medical Grade Soft Poly-Weave Hydronic Pad", power: "80W Internal Dynamic Control Motor" }
+            },
+            { 
+                id: "r9", 
+                category: "recovery", 
+                images: ["images/sleep/body-1.png", "images/sleep/body-2.png", "images/sleep/body-3.png", "images/sleep/body-4.png", "images/sleep/body-5.png"],
+                name: "VIBRA-FLOW Elite Vibration Platform", 
+                price: "$1,999.99 (One-Time Purchase)", 
+                numericPrice: 1999.99,
+                tagline: "Own Your Fitness Infrastructure. Total Control, Zero Subscriptions.", 
+                desc: "Stop paying for expensive gym memberships or specialized recovery clinics to access professional-grade equipment. The VIBRA-FLOW Elite Vibration Platform is engineered for those who demand high-performance recovery and fitness tools in their own space. When you purchase this unit, you own the hardware completely—there are no app lock-ins, no monthly subscription fees for 'guided' content, and no hidden costs. You dictate your training schedule on your terms.", 
+                features: ["Enhanced Circulation & Drainage: Stimulate blood flow and assist the body's natural lymphatic processes.", "Muscle Toning & Strength: Engage muscle fibers more deeply through oscillating resistance training.", "Bone Density Support: Utilize controlled mechanical loading to support long-term skeletal health.", "Accelerated Recovery: Reduce downtime between high-intensity training sessions by promoting efficient muscle repair."],
+                specs: { weight: "38 lbs", dimensions: "28\" L x 16\" W x 6\" H", material: "High-Tensile Mechanical Composite Frame & Rubberized Stance Plate", power: "120V Mechanical Drive Core" }
+            },
+            { 
+                id: "r10", 
+                category: "recovery", 
+                images: ["images/sleep/ger-1.png", "images/sleep/ger-2.png", "images/sleep/ger-3.png", "images/sleep/ger-4.png", "images/sleep/ger-5.png"],
+                name: "RECOVER PRO X: Professional Percussion Massage Gun", 
+                price: "$499.99 (One-Time Purchase)", 
+                numericPrice: 499.99,
+                tagline: "Total Ownership. No Apps. No Memberships. Just Results.", 
+                desc: "Stop paying for high-end recovery equipment that hides features behind subscription paywalls. The RECOVER PRO X is designed for individuals who demand high-performance hardware that works as hard as they do. Whether you are an athlete, a fitness enthusiast, or a professional looking to optimize your physical recovery, the RECOVER PRO X puts industry-grade technology directly into your hands.", 
+                features: ["Deep Tissue Percussion: Designed to reach deep into muscle fibers to release tension and knots that standard massagers miss.", "Accelerated Recovery: Significantly reduce post-workout downtime by promoting efficient muscle repair and blood flow.", "Targeted Relief: Reduces muscle soreness and lactic acid buildup through high-frequency oscillating technology.", "Improved Circulation: Enhances natural blood flow, supporting overall recovery and tissue health."],
+                specs: { weight: "2.5 lbs", dimensions: "10.5\" x 8\" x 3\"", material: "Anodized Structural Alloy Frame & Matte Tactile Grip", power: "24V Fast-Rail Rechargeable Core" }
+            },
+
+            // CATEGORY: DENTAL & BEAUTY
+            { 
+                id: "d1", 
+                category: "dental", 
+                images: ["images/dental/ete-1.png", "images/dental/ete-2.png", "images/dental/ete-3.png", "images/dental/ete-4.png", "images/dental/ete-5.png"],
+                name: "ETERNA RF Skin Tightening System", 
+                price: "$499.99 (One-Time Purchase)", 
+                numericPrice: 499.99,
+                tagline: "Total Ownership. Professional Results. Zero Subscriptions.", 
+                desc: "Stop paying for expensive spa treatments or subscription-based skincare services. The ETERNA RF is a professional-grade skin tightening system designed for those who value efficiency, results, and ownership. When you invest in the ETERNA RF, you own the hardware, the process, and the results—with no monthly fees, no app-lock-ins, and no recurring costs.", 
+                features: ["Boost Collagen: The system stimulates your skin’s natural production of collagen.", "Fast 10-Min Treatment: Designed for a busy professional lifestyle, each session requires only 10 minutes.", "Tighten & Firm Skin: The radiofrequency technology is specifically tuned to firm and tighten your skin.", "Trusted by Thousands: Join a growing community of users who rely on this system for their skincare routine."],
+                specs: { weight: "1.8 lbs", dimensions: "7.2\" x 2.1\" x 1.9\"", material: "Hypoallergenic Surgical Aluminum Contact Array", power: "110V-240V Multi-Voltage Standard Power Cord" }
+            },
+            { 
+                id: "d2", 
+                category: "dental", 
+                images: ["images/dental/lum-1.png", "images/dental/lum-2.png", "images/dental/lum-3.png", "images/dental/lum-4.png", "images/dental/lum-5.png"],
+                name: "LUMINA PRO Red Light Therapy Arch", 
+                price: "$1,999.99 (One-Time Purchase)", 
+                numericPrice: 1999.99,
+                tagline: "Clinical Recovery. Absolute Ownership. Zero Subscriptions.", 
+                desc: "Welcome to the premier standard of Atlas Health and Wellness. Stop renting your recovery through expensive clinic visits or app-gated devices. The LUMINA PRO Red Light Therapy Arch is a professional-grade, multi-wavelength LED canopy engineered for individuals who demand uncompromising skin and tissue recovery on their own terms. When you invest in the LUMINA PRO, you own the hardware entirely.", 
+                features: ["Targeted Facial Rejuvenation: The contoured arch sits perfectly over the face and neck to stimulate natural collagen production, reduce fine lines, and accelerate cellular turnover without requiring you to hold a device.", "Modular Full-Body Expansion: Utilizing our adjustable mounting arms allows you to position multiple units for comprehensive, full-body muscle recovery, joint support, and inflammation reduction.", "Sleek, Freestanding Hardware: Features a robust, ergonomic design that integrates seamlessly into any premium home or clinical setup without requiring complicated installation."],
+                specs: { weight: "14.5 lbs", dimensions: "22\" W x 14\" H x 11\" D", material: "Solid Grade Extruded Magnesium Frame Alloys", power: "60W Clinical Fluency Driver Wall Adapter" }
+            },
+            { 
+                id: "d3", 
+                category: "dental", 
+                images: ["images/dental/ipl-1.png", "images/dental/ipl-2.png", "images/dental/ipl-3.png", "images/dental/ipl-4.png", "images/dental/ipl-5.png"],
+                name: "ATLAS SILK PRO IPL Hair Removal Handset", 
+                price: "$999.99 (One-Time Purchase)", 
+                numericPrice: 999.99,
+                tagline: "Permanent Results. Professional Hardware. Zero Salon Subscriptions.", 
+                desc: "Stop booking endless, overpriced clinic appointments or buying disposable razors. The ATLAS SILK PRO IPL Hair Removal Handset brings clinical-grade Intense Pulsed Light (IPL) technology directly to your home. Designed for those who value efficiency and high-performance grooming, this device offers a permanent solution to hair reduction with an absolute one-time investment—no hidden cartridge refills, no app memberships, and no recurring fees.", 
+                features: ["Proven Global Infrastructure: Built on a platform trusted by over 1 million users globally and recognized as a top-selling design, this device includes a full 12-month warranty to ensure reliable, long-term performance.", "Precision Ergonomics: The matte-black, sleek design provides professional handling and comfortable grip angles for seamless full-body sessions.", "Targeted Efficiency: Engineered for fast and painless application across wide or sensitive surface areas, it glides effortlessly to treat legs, arms, underarms, and the bikini line with absolute precision."],
+                specs: { weight: "1.1 lbs", dimensions: "6.8\" x 2.5\" x 1.5\"", material: "Sleek Thermo-Regulated Polymeric Body", power: "12V Direct Core Grid Power Connection" }
+            },
+            { 
+                id: "d4", 
+                category: "dental", 
+                images: ["images/dental/ssm-1.png", "images/dental/ssm-2.png", "images/dental/ssm-3.png", "images/dental/ssm-4.png", "images/dental/ssm-5.png"],
+                name: "ATLAS SMILE Professional Teeth Whitening System", 
+                price: "$999.99 (One-Time Purchase)", 
+                numericPrice: 999.99,
+                tagline: "Clinical-Grade Brightening. Total Ownership. Zero Dental Office Markups.", 
+                desc: "Achieving a flawless smile shouldn’t require recurring, expensive cosmetic dental appointments or clunky subscription packages. The ATLAS SMILE Professional Teeth Whitening System delivers medical-grade accelerating technology directly to your home. When you buy this kit, you own the complete hardware system—no app requirements, no tracking, and no hidden auto-ship commitments.", 
+                features: ["Visibly Whiter in 10 Minutes: Accelerated dual-wavelength LED technology triggers immediate surface stain breakdown, maximizing efficiency for a busy lifestyle.", "Dual-Wavelength LED Technology: Built with specialized light channels engineered for both active enamel whitening and restorative gum care.", "Enamel-Safe Formula for Sensitive Teeth: Accompanied by a premium, high-viscosity gel formula designed to eliminate stubborn discoloration without inducing micro-sensitivity or enamel erosion."],
+                specs: { weight: "0.4 lbs", dimensions: "3.5\" x 2.5\" x 1.2\"", material: "Medical Grade Platinum Cured Silicone Tray Array", power: "Lithium Node Rechargeable Induction Base" }
+            },
+            { 
+                id: "d5", 
+                category: "dental", 
+                images: ["images/dental/ttl-1.png", "images/dental/ttl-2.png", "images/dental/ttl-3.png", "images/dental/ttl-4.png", "images/dental/ttl-5.png"],
+                name: "ATLAS CONTOURS Microcurrent Facial Toning Device", 
+                price: "$899.99 (One-Time Purchase)", 
+                numericPrice: 899.99,
+                tagline: "Sculpt Your Radiance. Complete Ownership. Zero Subscription Barriers.", 
+                desc: "Stop relying on recurring clinic appointments or app-gated beauty devices that lock intensity levels behind premium software paywalls. The ATLAS CONTOURS Microcurrent Facial Toning Device is a professional-grade architectural fitness tool for your face. Engineered to deliver low-voltage electrical currents that mirror your body's natural electrical impulses, this standalone device offers an elite non-invasive lifting protocol with a simple one-time purchase.", 
+                features: ["Lifts & Tones Facial Muscles: Actively stimulates underlying muscular infrastructure to create a firmer, naturally lifted facial profile.", "Reduces Appearance of Fine Lines: Smoothes and tightens the dermal surface, minimizing visible signs of aging.", "Boosts Collagen & Elastin: Triggers cellular renewal to assist the body's natural production of essential structural proteins.", "Improves Facial Contour: Enhances definition along the jawline, cheekbones, and forehead for a sculpted look.", "Enhances Product Absorption: Drastically increases the permeability of your skin, allowing high-performance conductive gels to penetrate deeper."],
+                specs: { weight: "0.7 lbs", dimensions: "4.2\" x 2.4\" x 1.5\"", material: "Surgical Conductive Spherical Chrome Alloy Set", power: "Internal USB Rechargeable Battery Matrix" }
+            },
+            { 
+                id: "d6", 
+                category: "dental", 
+                images: ["images/dental/llu-1.png", "images/dental/llu-2.png", "images/dental/llu-3.png", "images/dental/llu-4.png", "images/dental/llu-5.png"],
+                name: "LUMIN PRO Ultrasonic Skin Scrubber", 
+                price: "$699.99 (One-Time Purchase)", 
+                numericPrice: 699.99,
+                tagline: "Deep Pore Cleansing. Maximum Infusion. Zero Subscription Paywalls.", 
+                desc: "Stop wasting money on superficial facial scrubs or monthly esthetician extraction appointments. The LUMIN PRO Ultrasonic Skin Scrubber & Pore Cleanser delivers professional-grade, high-frequency sonic vibration technology directly to your personal care toolkit. This is premium skincare infrastructure built for standalone performance—no companion apps, no tracking, and no recurring membership fees.", 
+                features: ["Premium Spatial Design: Features a sleek, matte black finish paired with a specialized contoured metal blade designed to glide seamlessly along facial angles.", "Deep Pore Cleanse: High-frequency ultrasonic waves penetrate beneath the skin surface to loosen dirt, excess oil, and blackheads without irritation.", "Enhanced Serum Infusion: Flip the blade to activate the micro-current infusion mode, forcing your high-performance serums deep into the epidermal layers.", "Facial Lift & Tone: The subtle sonic pulsations stimulate facial tissue, promoting local circulation and leaving your complexion visibly firmer."],
+                specs: { weight: "0.3 lbs", dimensions: "6.5\" x 1.8\" x 0.6\"", material: "Hypoallergenic Structural Stainless Blade / Composite Body", power: "Standard High-Efficiency USB-C Smart Rail Charger" }
+            },
+            { 
+                id: "d7", 
+                category: "dental", 
+                // CLEARED BROKEN TARGET IMAGES PER VECTOR UPDATE REQUEST
+                images: [], 
+                name: "ATLAS CLEAR PRO High-Frequency Wand System", 
+                price: "$699.99 (One-Time Purchase)", 
+                numericPrice: 699.99,
+                tagline: "Eliminate Blemishes. Restructure Collagen. Zero Subscription Fees.", 
+                desc: "Stop masking skin imperfections with endless topical layers or locked-in clinical memberships. The ATLAS CLEAR PRO High-Frequency Dermal Wand System delivers a timeless, professional-grade solution to stubborn acne, fine lines, and cellular sluggishness. Utilizing a targeted alternating electrical current via gas-filled glass tubes, this device sanitizes, oxygenates, and firms the skin at a structural level.", 
+                features: ["Trusted by Dermatologists: A medically proven, non-invasive standard for sanitizing underlying skin layers with an elite 4.9/5 global tracking rating.", "Reduce Acne & Pimples: Rapidly oxidizes acne-causing bacteria under the surface to clear breakouts and reduce active inflammation.", "Boost Collagen & Fine Lines: Excites cellular metabolism to naturally smooth out fine lines, wrinkles, and saggy dermal tissue.", "Modular Infrastructure: Features a high-efficiency base wand with an adjustable intensity dial and a complete interchangeable glass electrode ecosystem (Mushroom, Spot Precision, and Comb probes)."],
+                specs: { weight: "1.4 lbs Total Kit", dimensions: "8.5\" Wand Frame Base", material: "Gas-Charged Neon/Argon Borosilicate Tempered Glass Probes", power: "110V-220V Direct Wall Grid Loop" }
+            },
+
+            // CATEGORY: BIOHACKING & LONGEVITY
+            { 
+                id: "b1", 
+                category: "biohacking", 
+                images: ["images/biohacking/zer-1.png", "images/biohacking/zer-2.png", "images/biohacking/zer-3.png", "images/biohacking/zer-4.png", "images/biohacking/zer-5.png"],
+                name: "ATLAS AETHER Home Hyperbaric Oxygen Chamber", 
+                price: "$5,999.99 (One-Time Purchase)", 
+                numericPrice: 5999.99,
+                tagline: "Optimize Cellular Oxygenation. Accelerate Systemic Recovery Layers.", 
+                desc: "Stop wasting time and compounding expenses on recurring clinical appointments or locked-in wellness spa memberships. The ATLAS AETHER Home Hyperbaric Oxygen Chamber delivers medical-grade Hyperbaric Oxygen Therapy (HBOT) directly into your private residence or facility. By creating a controlled, pressurized environment, this premium hard-shell chamber significantly increases the volume of oxygen dissolved into your blood plasma.", 
+                features: ["Mitigates Cellular Damage & repairs deep infrastructure organic tissue", "Maximizes Systemic Plasma Oxygen Saturation values under clinical pressures", "Sharpens Brain Focus & alleviates persistent mental fog barriers"],
+                specs: { weight: "185 lbs (Chamber) / 45 lbs (Compressor)", dimensions: "32\" Diameter Cylinder x 90\" Total Length Layout", material: "Dual-Layer Heat-Welded Polyurethane Tactical Core", power: "110V AC Grounded Direct Core Vector" }
+            },
+            { 
+                id: "b2", 
+                category: "biohacking", 
+                images: ["images/biohacking/att-1.png", "images/biohacking/att-2.png", "images/biohacking/att-3.png", "images/biohacking/att-4.png", "images/biohacking/att-5.png"],
+                name: "ATLAS RECOVER Advanced PEMF Therapy Mat", 
+                price: "$3,999.99 (One-Time Purchase)", 
+                numericPrice: 3999.99,
+                tagline: "Systemic Cellular Frequency Tuning. Deep Pain Mitigation.", 
+                desc: "Eliminate the friction of recurring physical therapy bills, temporary topical patches, and subscription-gated wellness apps. The ATLAS RECOVER Advanced PEMF Therapy Mat delivers professional-grade Pulsed Electromagnetic Field (PEMF) and integrated thermal therapy directly to your home infrastructure. By emitting low-frequency electromagnetic waves that safely penetrate deep into your tissues, this standalone hardware asset recharges your body's cellular voltage.", 
+                features: ["Improves Localized Microvascular Circulation tracking configurations", "Down-regulates Nervous System parameters to safe parasympathetic status", "Woven Multi-Coil Matrix Edge-to-Edge structural blueprinting mapping"],
+                specs: { weight: "28 lbs", dimensions: "74\" L x 24\" W x 1.2\" Thickness Matrix", material: "Non-Toxic Vegan Leather Over Pure Amethyst Crystal Fillers", power: "Universal 12V Transformation Command Module Console" }
+            }
+        ];
+
+        const atlasReviews = [
+            { 
+                text: '"The Atlas Aether Oxygen Chamber completely altered our team\'s recovery layout metrics. Zero software updates or platform keys required. Simple clinical performance execution."', 
+                author: "Asset ID: Owner #0983 — Atlas Hyperbaric Unit // Private Recovery Lab, Austin" 
+            },
+            { 
+                text: '"The Iron Arc Pro setup is entirely mechanical. Heavy, rock-solid, and indestructible. Exactly what a private training compound layout framework needs. Absolute capital asset sovereignty."', 
+                author: "Asset ID: Operator #1420 — Iron Arc System Elite // Private Garage Compound, Cali" 
+            },
+            { 
+                text: '"Swapped our subscription-gated studio equipment for the Athletech Pro Lifting Set. The diamond knurling is pristine, and the urethane bumper plates deaden noise perfectly for our late-night private sessions. Best capital investment of 2026."', 
+                author: "Asset ID: Studio Principal #2190 — Athletech Bundle // Apex Performance Studio, Miami" 
+            },
+            { 
+                text: '"Running the Lumina Pro Red Light Arch in our private clinical wellness suite. Clients notice the frequency depth instantly. Zero app keys or mandatory software renewals mean 100% margin retention for my business."', 
+                author: "Asset ID: Clinical Director #0411 — Lumina Pro Arch // MedSpa Wellness, NYC" 
+            },
+            { 
+                text: '"The Normatec Pro and Recovery Pro Massager configurations have eliminated our reliance on third-party physical therapy invoices. Having industrial-strength compression gear on standby changes the entire training timeline. Heavy duty, hyper fast logistics shipping."', 
+                author: "Asset ID: Head Trainer #3302 — Systemic Recovery Kit // Varsity Lab, Chicago" 
+            }
+        ];
+
+        let activeReviewIdx = 0;
+        let activeProductForCalculation = null;
+
+        function toggleSideDrawer() {
+            const drawer = document.getElementById('side-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const b1 = document.getElementById('burger-line-1');
+            const b2 = document.getElementById('burger-line-2');
+            const b3 = document.getElementById('burger-line-3');
+
+            drawer.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+
+            if (!drawer.classList.contains('-translate-x-full')) {
+                b1.classList.add('rotate-45', 'translate-y-1.5');
+                b2.classList.add('opacity-0');
+                b3.classList.add('-rotate-45', '-translate-y-1.5');
+                logToVault("Drawer panel matrix accessed.");
+            } else {
+                b1.classList.remove('rotate-45', 'translate-y-1.5');
+                b2.classList.remove('opacity-0');
+                b3.classList.remove('-rotate-45', '-translate-y-1.5');
+            }
+        }
+
+        function logToVault(messageString) {
+            const container = document.getElementById('vault-session-logs');
+            if (container) {
+                container.innerHTML += `<div>> ${messageString}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        function triggerVaultVerification() {
+            logToVault("Initiating cryptographic alignment sweep...");
+            setTimeout(() => {
+                logToVault("Alignment state: VALIDATED via Local Browser Store.");
+                alert("Vault Alignment Status: Complete. All locally cached orders synchronized with structural variables.");
+            }, 600);
+        }
+
+        function updateActiveSidebarUI(activeId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                const textSpan = item.querySelector('span:first-child');
+                const arrowSpan = item.querySelector('span:last-child');
+                
+                if (item.id === `menu-${activeId}`) {
+                    item.classList.remove('border-l-transparent');
+                    item.classList.add('border-l-emerald-500', 'bg-zinc-950');
+                    if (textSpan) textSpan.classList.replace('text-white', 'text-emerald-500');
+                    if (arrowSpan) arrowSpan.classList.add('text-emerald-500');
+                } else {
+                    item.classList.remove('border-l-emerald-500', 'bg-zinc-950');
+                    item.classList.add('border-l-transparent');
+                    if (textSpan) textSpan.classList.replace('text-emerald-500', 'text-white');
+                    if (arrowSpan) {
+                        arrowSpan.classList.remove('text-emerald-500');
+                        arrowSpan.classList.add('text-zinc-600');
+                    }
+                }
+            });
+        }
+
+        function navigateMenu(target) {
+            toggleSideDrawer();
+            updateActiveSidebarUI(target);
+
+            if (target === 'home') {
+                window.scrollTo({top: 0, behavior: 'smooth'});
+                resetShowroom();
+            } else if (['fitness', 'recovery', 'dental', 'biohacking'].includes(target)) {
+                filterCategory(target);
+            } else if (target === 'about') {
+                document.getElementById('about-section').scrollIntoView({behavior: 'smooth'});
+            } else if (target === 'contact') {
+                document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'});
+            }
+        }
+
+        function toggleChatSystem() {
+            document.getElementById('support-chat-box').classList.toggle('hidden');
+            document.getElementById('chat-notification-badge').classList.add('hidden');
+            logToVault("Support node socket toggled.");
+        }
+
+        function sendChatMessage() {
+            const emailInput = document.getElementById('chat-email-field');
+            const messageInput = document.getElementById('chat-input-field');
+            const display = document.getElementById('chat-logs-display');
+
+            const userEmail = emailInput.value.trim();
+            const userMessage = messageInput.value.trim();
+
+            if(!userEmail || !userMessage) {
+                alert("CRITICAL ERROR: Coordinates incomplete. Ensure email and text string are populated.");
+                return;
+            }
+
+            display.innerHTML += `
+                <div class="bg-emerald-950 text-white p-3.5 rounded-2xl max-w-[85%] ml-auto border border-emerald-800 text-right font-sans">
+                    <span class="block text-[9px] font-mono-terminal text-emerald-400 opacity-60 mb-1">${userEmail}</span>
+                    ${userMessage}
+                </div>
+            `;
+            
+            messageInput.value = '';
+            display.scrollTop = display.scrollHeight;
+            logToVault(`Chat string dispatched from ${userEmail}`);
+
+            // Updated placeholder key to live Form 1 key for chat/inbound consultations
+            fetch('https://formspree.io/f/mwvgenpg', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ _subject: "💬 CHAT NODE DATA", secure_email: userEmail, message: userMessage })
+            })
+            .then(() => {
+                setTimeout(() => {
+                    display.innerHTML += `
+                        <div class="bg-zinc-900 text-zinc-300 p-3.5 rounded-2xl max-w-[85%] border border-zinc-800 font-sans leading-relaxed">
+                            <span class="text-[9px] font-mono-terminal text-emerald-400 block mb-1">AUTOMATED THREAD ACK:</span>
+                            Data payload integrated. An asset supervisor will contact you at <span class="text-white underline">${userEmail}</span>.
+                        </div>
+                    `;
+                    display.scrollTop = display.scrollHeight;
+                }, 600);
+            });
+        }
+
+        function calculateLiveInvoicePrices() {
+            const cryptoPanel = document.getElementById('crypto-calculation-panel');
+            const basePriceDisplay = document.getElementById('calc-base-price');
+            const discountDisplay = document.getElementById('calc-discount-val');
+            const finalPriceDisplay = document.getElementById('calc-final-price');
+
+            if (!activeProductForCalculation) return;
+
+            const selectedPayment = document.querySelector('input[name="Payment_Method"]:checked');
+            
+            if (selectedPayment && selectedPayment.value === "Crypto Asset Token") {
+                const baseVal = activeProductForCalculation.numericPrice;
+                const savings = baseVal * 0.20;
+                const totalDue = baseVal - savings;
+
+                basePriceDisplay.innerText = `$${baseVal.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+                discountDisplay.innerText = `-$${savings.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+                finalPriceDisplay.innerText = `$${totalDue.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+
+                cryptoPanel.classList.remove('hidden');
+                logToVault(`Crypto invoice rebate parsed for ${activeProductForCalculation.name}`);
+            } else {
+                cryptoPanel.classList.add('hidden');
+            }
+        }
+
+        function openProcurementModal(productId) {
+            const product = atlasExclusiveInventory.find(p => p.id === productId);
+            if(!product) return;
+
+            activeProductForCalculation = product;
+            document.getElementById('modal-product-label').innerText = `${product.name} — ${product.price}`;
+            document.getElementById('hidden-asset-name').value = product.name;
+            document.getElementById('hidden-asset-price').value = product.price;
+            document.getElementById('crypto-calculation-panel').classList.add('hidden');
+
+            document.getElementById('procurement-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            logToVault(`Procurement sequence activated: ${product.name}`);
+        }
+
+        function closeProcurementModal() {
+            document.getElementById('procurement-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.getElementById('procurement-form').reset();
+            activeProductForCalculation = null;
+        }
+
+        function submitProcurementOrder(event) {
+            event.preventDefault();
+            const form = document.getElementById('procurement-form');
+            const submitBtn = document.getElementById('procurement-submit-btn');
+            const clientEmail = document.getElementById('procurement-email').value;
+
+            const formData = new FormData(form);
+            const payloadObject = {};
+            formData.forEach((value, key) => { payloadObject[key] = value });
+
+            payloadObject['_subject'] = `🚨 INVOICE DEMAND: ${payloadObject['Selected_Asset']}`;
+            payloadObject['email'] = clientEmail;
+
+            // CORE LOG INTERCEPT MODULE - VIEW VIA INSPECT -> CONSOLE
+            console.log("%c📡 [ATLAS DATA CAPTURE handshake]", "color: #10b981; font-weight: bold; font-size: 12px;");
+            console.log("Transmission Manifest Payload:", payloadObject);
+            console.log("=========================================");
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "TRANSMITTING CONFIGURATION CORDS...";
+
+            // Updated placeholder key to live Form 2 key for order completion routing
+            fetch('https://formspree.io/f/xzdnpadj', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payloadObject)
+            })
+            .then(response => {
+                if (response.ok) {
+                    logToVault(`Order logged for ${payloadObject['Selected_Asset']}`);
+                    alert(`⚡ MANIFEST LOGGED\n\nCoordinates dispatched safely.\n\nAn administrator will reach out to ${clientEmail} with secure settlement credentials.`);
+                    closeProcurementModal();
+                } else {
+                    alert("ANOMALY: Transmission node rejected format.");
+                }
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "TRANSMITTING CONFIGURATION CORDS...";
+            });
+        }
+
+        function switchShowroomSubTab(productId, activeTabName) {
+            const product = atlasExclusiveInventory.find(p => p.id === productId);
+            if (!product) return;
+
+            const tabPane = document.getElementById(`tab-content-${productId}`);
+            const buttons = document.querySelectorAll(`.tab-btn-${productId}`);
+
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-tab') === activeTabName) {
+                    btn.classList.add('border-emerald-500', 'text-emerald-400');
+                    btn.classList.remove('border-transparent', 'text-zinc-500');
+                } else {
+                    btn.classList.remove('border-emerald-500', 'text-emerald-400');
+                    btn.classList.add('border-transparent', 'text-zinc-500');
+                }
+            });
+
+            if (activeTabName === 'features') {
+                const featureElements = product.features.map(feat => `
+                    <li class="flex items-start text-zinc-400 font-sans">
+                        <span class="text-emerald-500 mr-3 font-bold select-none">&checkmark;</span>
+                        <span class="text-sm leading-relaxed">${feat}</span>
+                    </li>
+                `).join('');
+                tabPane.innerHTML = `<ul class="space-y-2.5">${featureElements}</ul>`;
+            } else if (activeTabName === 'specs') {
+                tabPane.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left font-mono-terminal text-[11px] text-zinc-400 border-collapse">
+                            <tbody>
+                                <tr class="border-b border-zinc-900"><td class="py-2 text-zinc-600 uppercase font-bold w-1/3">Net Weight</td><td class="py-2 text-zinc-200">${product.specs.weight}</td></tr>
+                                <tr class="border-b border-zinc-900"><td class="py-2 text-zinc-600 uppercase font-bold">Dimensions</td><td class="py-2 text-zinc-200">${product.specs.dimensions}</td></tr>
+                                <tr class="border-b border-zinc-900"><td class="py-2 text-zinc-600 uppercase font-bold">Material Build</td><td class="py-2 text-zinc-200">${product.specs.material}</td></tr>
+                                <tr><td class="py-2 text-zinc-600 uppercase font-bold">Power Draw</td><td class="py-2 text-zinc-200">${product.specs.power}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (activeTabName === 'logistics') {
+                tabPane.innerHTML = `
+                    <div class="text-xs space-y-2 text-zinc-400 font-sans leading-relaxed">
+                        <p><strong class="text-white font-mono-terminal text-[10px] block uppercase text-emerald-500">Freight Architecture:</strong> Dispatched via climate-controlled private industrial line haul configurations directly to layout destination grids.</p>
+                        <p><strong class="text-white font-mono-terminal text-[10px] block uppercase text-emerald-500">Deployment Timelines:</strong> Transit paths lock within 72 hours of validated clearing allocation files.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderShowroom(items) {
+            const grid = document.getElementById('showroom-grid');
+            grid.innerHTML = '';
+            
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="text-center py-20 border border-dashed border-zinc-900 rounded-2xl bg-zinc-950">
+                        <p class="text-sm font-mono-terminal text-zinc-500 uppercase tracking-widest">No matching tactical machinery located within active inventory matrix nodes.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach((product, idx) => {
+                const layoutFlip = idx % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row';
+                
+                const initialFeatureElements = product.features.map(feat => `
+                    <li class="flex items-start text-zinc-400 font-sans">
+                        <span class="text-emerald-500 mr-3 font-bold select-none">&checkmark;</span>
+                        <span class="text-sm leading-relaxed">${feat}</span>
+                    </li>
+                `).join('');
+
+                const thumbnailElements = product.images.map((imgSrc, imgIdx) => `
+                    <div class="flex-1 aspect-square bg-black border ${imgIdx === 0 ? 'border-emerald-500' : 'border-zinc-900'} rounded-xl overflow-hidden cursor-pointer hover:border-zinc-600 transition-all duration-200"
+                         onclick="document.getElementById('main-img-${product.id}').src='${imgSrc}'; this.parentElement.querySelectorAll('div').forEach(divBlock => { divBlock.classList.remove('border-emerald-500'); divBlock.classList.add('border-zinc-900'); }); this.classList.remove('border-zinc-900'); this.classList.add('border-emerald-500');">
+                        <img src="${imgSrc}" alt="Atlas Node Visual" class="w-full h-full object-cover opacity-50 hover:opacity-100 transition-opacity duration-300" onerror="this.src='https://placehold.co/600x600/09090b/ffffff?text=Hardware+Asset'">
+                    </div>
+                `).join('');
+
+                grid.innerHTML += `
+                    <div class="flex flex-col ${layoutFlip} gap-12 items-start bg-zinc-950/40 p-6 md:p-12 rounded-3xl border border-zinc-900 relative group transition-all duration-300 hover:border-zinc-800 shadow-xl">
+                        
+                        <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                            <div class="w-full aspect-square bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden shadow-2xl relative">
+                                <img id="main-img-${product.id}" src="${product.images[0] || ''}" alt="${product.name}" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-102" onerror="this.src='https://placehold.co/600x600/09090b/ffffff?text=Atlas+Ecosystem+Machinery'">
+                            </div>
+                            <div class="flex gap-3 w-full">
+                                ${thumbnailElements}
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-1/2 space-y-6 self-center">
+                            <div class="font-mono-terminal">
+                                <span class="text-[10px] bg-zinc-900 text-zinc-500 px-2.5 py-1 rounded border border-zinc-800 uppercase tracking-widest">CAT CODE: ${product.category.toUpperCase()}</span>
+                                <h4 class="text-3xl font-black text-white mt-3 uppercase tracking-tight leading-none">${product.name}</h4>
+                                <p class="text-sm text-emerald-400 font-bold mt-2">${product.price}</p>
+                            </div>
+                            <div class="bg-emerald-950/40 border border-emerald-900 text-emerald-400 font-mono-terminal font-bold uppercase tracking-widest text-[10px] inline-block px-4 py-1.5 rounded-full shadow-inner">
+                                ${product.tagline}
+                            </div>
+                            <p class="text-zinc-400 text-sm font-sans leading-relaxed">${product.desc}</p>
+                            
+                            <div class="border-b border-zinc-900 flex gap-4 text-xs font-mono-terminal">
+                                <button onclick="switchShowroomSubTab('${product.id}', 'features')" data-tab="features" class="tab-btn-${product.id} pb-2 border-b-2 border-emerald-500 text-emerald-400 font-bold focus:outline-none transition-all">CORE MATRIX</button>
+                                <button onclick="switchShowroomSubTab('${product.id}', 'specs')" data-tab="specs" class="tab-btn-${product.id} pb-2 border-b-2 border-transparent text-zinc-500 font-bold focus:outline-none transition-all">ENGINEERING TECH</button>
+                                <button onclick="switchShowroomSubTab('${product.id}', 'logistics')" data-tab="logistics" class="tab-btn-${product.id} pb-2 border-b-2 border-transparent text-zinc-500 font-bold focus:outline-none transition-all">SOVEREIGN ROUTING</button>
+                            </div>
+
+                            <div id="tab-content-${product.id}" class="py-2 min-h-32">
+                                <ul class="space-y-2.5">${initialFeatureElements}</ul>
+                            </div>
+                            
+                            <button onclick="openProcurementModal('${product.id}')" class="w-full bg-white text-black font-mono-terminal font-black uppercase tracking-wider py-4 rounded-xl hover:bg-emerald-500 hover:text-black transition-all duration-300 shadow-xl shadow-white/5">
+                                SECURE DIRECT ASSET ORDER
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCategory(catName) {
+            const filteredArray = atlasExclusiveInventory.filter(p => p.category === catName);
+            document.getElementById('showroom-title').innerText = `Atlas ${catName.toUpperCase()} Portfolio`;
+            document.getElementById('current-isolated-category').innerText = catName.toUpperCase();
+            document.getElementById('filter-indicator').classList.remove('hidden');
+            updateActiveSidebarUI(catName);
+            renderShowroom(filteredArray);
+            document.getElementById('showroom').scrollIntoView({behavior: 'smooth'});
+            logToVault(`Showroom filtered to segment: [${catName}]`);
+        }
+
+        function resetShowroom() {
+            document.getElementById('showroom-title').innerText = "The Atlas Showroom Inventory";
+            document.getElementById('filter-indicator').classList.add('hidden');
+            updateActiveSidebarUI('home');
+            renderShowroom(atlasExclusiveInventory);
+            logToVault("Showroom inventory state fully reset.");
+        }
+
+        function rotateReview(directionValue) {
+            activeReviewIdx = (activeReviewIdx + directionValue + atlasReviews.length) % atlasReviews.length;
+            document.getElementById('review-text').innerText = atlasReviews[activeReviewIdx].text;
+            document.getElementById('review-author').innerText = atlasReviews[activeReviewIdx].author;
+        }
+
+        function startTelemetrySimulation() {
+            const lines = [
+                "[SECURITY] Quantum validation nodes handshake: PASSED.",
+                "[LOGISTICS] High-tier allocation vectors mapped across active US/EU lanes.",
+                "[SYSTEM] Zero subscription constraints loaded into cache frames successfully.",
+                "[ROUTING] Safe structural endpoints established over targeted facilities.",
+                "[MONITOR] Waiting for client coordinates injection sequence..."
+            ];
+            let i = 0;
+            const target = document.getElementById('telemetry-terminal-lines');
+            setInterval(() => {
+                if (target && i < lines.length) {
+                    target.innerHTML += `<div>[SYSTEM] ${lines[i]}</div>`;
+                    target.scrollTop = target.scrollHeight;
+                    i++;
+                }
+            }, 3500);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderShowroom(atlasExclusiveInventory);
+            startTelemetrySimulation();
+        });
+    </script>
+</body>
+</html>
